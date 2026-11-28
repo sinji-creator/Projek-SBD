@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-surface: #131315;
+  --color-surface-dim: #131315;
+  --color-surface-bright: #39393b;
+  --color-surface-container-lowest: #0e0e10;
+  --color-surface-container-low: #1b1b1d;
+  --color-surface-container: #201f21;
+  --color-surface-container-high: #2a2a2c;
+  --color-surface-container-highest: #353437;
+  --color-surface-variant: #353437;
+
+  --color-on-surface: #e5e1e4;
+  --color-on-surface-variant: #d4c5ac;
+  --color-outline: #9c8f78;
+  --color-outline-variant: #504532;
+
+  --color-primary: #ffd88a;
+  --color-primary-container: #f5b700;
+  --color-primary-fixed: #ffdea0;
+  --color-primary-fixed-dim: #fbbc0e;
+  --color-on-primary: #402d00;
+  --color-on-primary-container: #382800;
+
+  --color-secondary: #c8c5cc;
+  --color-secondary-container: #47464c;
+  --color-on-secondary: #303035;
+
+  --color-tertiary: #80ecff;
+  --color-tertiary-container: #00d4ec;
+  --color-tertiary-fixed: #9cf0ff;
+  --color-tertiary-fixed-dim: #00daf3;
+  --color-on-tertiary: #00363d;
+
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+  --color-on-error: #690005;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #0e0e10;
+    color: #e5e1e4;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    overscroll-behavior: none;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media print {
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+}

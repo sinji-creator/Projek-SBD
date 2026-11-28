@@ -1,0 +1,6 @@
+{
+  "name": "VOLT Mobility & Fleet Console",
+  "description": "Portal penyewaan skuter listrik premium dan konsol komando operasional armada VOLT Mobility yang responsif untuk mobile, tablet, dan desktop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

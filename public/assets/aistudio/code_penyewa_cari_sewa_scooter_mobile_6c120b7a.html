@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#131315;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-tertiary-fixed": "#001f24", "secondary-fixed": "#e4e1e8", "tertiary-fixed": "#9cf0ff", "inverse-on-surface": "#303032", "primary-fixed": "#ffdea0", "inverse-primary": "#795900", "primary-container": "#f5b700", "on-primary-container": "#664a00", "on-secondary-fixed-variant": "#47464c", "on-tertiary-container": "#005762", "surface-dim": "#131315", "surface-variant": "#353437", "on-tertiary": "#00363d", "error": "#ffb4ab", "on-surface-variant": "#d4c5ac", "surface": "#131315", "on-primary-fixed-variant": "#5c4300", "surface-container-low": "#1b1b1d", "on-secondary-fixed": "#1b1b20", "inverse-surface": "#e5e1e4", "on-tertiary-fixed-variant": "#004f58", "secondary-container": "#47464c", "outline": "#9c8f78", "tertiary-fixed-dim": "#00daf3", "surface-tint": "#fbbc0e", "tertiary": "#80ecff", "surface-bright": "#39393b", "on-primary": "#402d00", "on-secondary-container": "#b6b4bb", "on-background": "#e5e1e4", "tertiary-container": "#00d4ec", "background": "#131315", "surface-container-highest": "#353437", "surface-container-lowest": "#0e0e10", "outline-variant": "#504532", "primary-fixed-dim": "#fbbc0e", "secondary-fixed-dim": "#c8c5cc", "on-surface": "#e5e1e4", "on-error-container": "#ffdad6", "surface-container-high": "#2a2a2c", "on-primary-fixed": "#261a00", "on-error": "#690005", "error-container": "#93000a", "on-secondary": "#303035", "secondary": "#c8c5cc", "primary": "#ffd88a", "surface-container": "#201f21" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1.25rem", "space-md": "1rem", "space-xl": "2.25rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin-compact": "1.25rem", "gutter-lg": "1.5rem", "space-sm": "0.5rem", "margin": "2rem" }, fontFamily: { "headline-sm": ["Plus Jakarta Sans"], "label-lg": ["Space Grotesk"], "headline-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-md": ["Space Grotesk"], "body-sm": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "label-sm": ["Space Grotesk"], "headline-xl": ["Plus Jakarta Sans"] }, fontSize: { "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "label-lg": ["13px", {"lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600"}], "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "label-md": ["11px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}], "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-sm": ["10px", {"lineHeight": "12px", "letterSpacing": "0.1em", "fontWeight": "700"}], "headline-xl": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700"}] } } } };</script></head><body class="bg-surface text-on-surface flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined text-primary-container text-[20px]">bolt</span></div><div class="flex flex-col"><span class="text-label-sm font-label-sm uppercase tracking-wider text-primary-container">VOLT MOBILITY</span><h1 class="text-headline-sm font-headline-sm text-on-surface truncate">Cari</h1></div></div><div class="flex items-center gap-space-sm"><button aria-label="Notifikasi" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Search & Location Quick Bar -->
+<section class="px-gutter pt-space-md flex flex-col gap-space-sm">
+<div class="relative w-full flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">search</span>
+<input class="w-full h-12 pl-12 pr-12 rounded-xl bg-surface-container text-on-surface placeholder:text-on-surface-variant/60 text-body-md font-body-md shadow-sm outline-none transition-all focus:bg-surface-container-high" id="scooterSearch" placeholder="Cari skuter atau hub (SCBD, Senayan)..." type="text"/>
+<button aria-label="Filter Spesifik" class="absolute right-2 w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<!-- Filter Pills (Scrollable Horizontal) -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 scrollbar-none -mx-gutter px-gutter">
+<button class="filter-pill active whitespace-nowrap px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md transition-all shadow-sm">
+        Semua (18)
+      </button>
+<button class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all">
+        ⚡ Long Range (60km+)
+      </button>
+<button class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all">
+        🚀 Fast Commuter
+      </button>
+<button class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all">
+        🪶 Ultra Ringan
+      </button>
+<button class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all">
+        🔋 Baterai &gt;80%
+      </button>
+</div>
+</section>
+<!-- Nearest Hub Banner (Executive Concierge Card) -->
+<section class="px-gutter pt-space-md">
+<div class="w-full bg-gradient-to-r from-surface-container-high to-surface-container p-space-md rounded-xl shadow-md flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary-container/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[22px]">near_me</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-primary-container truncate">Stasiun Terdekat</span>
+<p class="text-body-md font-headline-sm text-on-surface truncate">Dealer SCBD Lot 8</p>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate">180m • 6 skuter siap checkout</span>
+</div>
+</div>
+<button class="shrink-0 px-3 py-2 rounded-lg bg-surface-container-highest text-primary-container hover:bg-primary-container hover:text-on-primary-container font-label-md text-label-md flex items-center gap-1 transition-all">
+<span>Navigasi</span>
+<span class="material-symbols-outlined text-[16px]">directions</span>
+</button>
+</div>
+</section>
+<!-- Interactive Hub Strip Map -->
+<section class="px-gutter pt-space-md">
+<div class="relative w-full h-32 rounded-xl overflow-hidden bg-surface-container-low shadow-sm">
+<div class="w-full h-full bg-cover bg-center brightness-75 transition-transform duration-700 hover:scale-105" data-location="SCBD, Sudirman, Jakarta, Indonesia" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBoKlpgcB_pLHlC8hEP2w5KSb5jNZVchuw_5fAlWgeZhyPlooc5GOBFd2TzDewvI7B9hGMw8tFISgf23KA_RTmMmMFbUDR2BQ2KV8JJgjKB0s6Q50Eyy2VIFgZPj04kq3vDPIn1yU7xqU-c-69G9N7itWS8r9_He4K0_HVGPexbpglrcKps3jhaY2S0Bq9ftuqMkxDK_sGUVGGPgz6Fu2xCKJ2D3JAn_a55dtBbYQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/30 to-transparent pointer-events-none"></div>
+<!-- Interactive Dock Markers Overlay -->
+<div class="absolute inset-0 p-3 flex flex-col justify-between pointer-events-none">
+<div class="flex items-center justify-between pointer-events-auto">
+<span class="px-2.5 py-1 rounded-md bg-surface-dim/90 backdrop-blur-md text-label-sm font-label-sm text-primary-container uppercase tracking-wider flex items-center gap-1 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+            3 Docking Hub Aktif
+          </span>
+<button class="w-7 h-7 rounded-md bg-surface-dim/80 backdrop-blur-md text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">layers</span>
+</button>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto pointer-events-auto">
+<div class="px-2.5 py-1 rounded-lg bg-surface-dim/95 backdrop-blur-md flex items-center gap-1.5 shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-primary-container text-[14px]">local_parking</span>
+<span class="text-label-md font-label-md text-on-surface">SCBD Lot 8 (6)</span>
+</div>
+<div class="px-2.5 py-1 rounded-lg bg-surface-dim/80 backdrop-blur-md flex items-center gap-1.5 shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant text-[14px]">local_parking</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Bundaran HI (4)</span>
+</div>
+<div class="px-2.5 py-1 rounded-lg bg-surface-dim/80 backdrop-blur-md flex items-center gap-1.5 shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant text-[14px]">local_parking</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Senayan (8)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Catalog Section Header -->
+<section class="px-gutter pt-space-lg flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm text-primary-container uppercase tracking-wider">Armada Premium</span>
+<h2 class="text-headline-md font-headline-md text-on-surface">Pilih Skuter Impian</h2>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant text-body-sm font-body-sm">
+<span class="material-symbols-outlined text-[16px]">swap_vert</span>
+<span>Termurah</span>
+</div>
+</section>
+<!-- Product Rental Catalog (Inspired by Luxury Black-Gold Cards) -->
+<section class="px-gutter pt-space-md flex flex-col gap-space-md">
+<!-- Card 1: VOLT HyperScoot X-9 -->
+<div class="scooter-card w-full rounded-2xl bg-surface-container p-space-md flex flex-col gap-space-sm shadow-md transition-all hover:bg-surface-container-high">
+<!-- Status & Location Row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary-container text-label-sm font-label-sm tracking-wider uppercase flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+            READY • SCBD HUB
+          </span>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-highest text-tertiary text-label-sm font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+          98% SOC
+        </span>
+</div>
+<!-- Vehicle Title & Specs Layout -->
+<div class="flex items-start justify-between gap-space-sm pt-1">
+<div class="flex flex-col min-w-0">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Hyper-Commute Tier</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate">VOLT HyperScoot X-9</h3>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Dual Motor 1200W • Suspensi Hidrolik</span>
+</div>
+<button aria-label="Bookmark" class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary-container">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+</button>
+</div>
+<!-- Vehicle Image Preview -->
+<div class="relative w-full h-44 rounded-xl overflow-hidden bg-surface-container-lowest flex items-center justify-center">
+<img class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" data-alt="Matte obsidian black modern electric kick scooter with kinetic gold aerodynamic trim, front LED halo light, thick pneumatic street tires, parked on polished dark concrete floor in luxury garage showroom with dramatic rim lighting and reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeihcYBVLFPqMlCXcJjF-RcVKvwYXzXPYFRk7cPPkorFIZOsRDfXr4vHxiLY99n1O04tCSyoJB7jjttySlwt46k9Xt9w2tJgJr2zGX9DEY8bot8whV1a7emw5DhmnRhnJMerLPNzwZPZxEXJWpktb7Yiw23Tgt-ig-aML4oLPFYR1oNuMvzaLwCUWNdJCTJxsaeALSVZafMbOEPccfOv7N3x814sZNsdJR3AqvMQ"/>
+<div class="absolute bottom-2 left-2 px-2 py-1 rounded-md bg-surface-dim/80 backdrop-blur-md text-label-sm font-label-sm text-on-surface">
+          ID: #VH-9024
+        </div>
+</div>
+<!-- Telemetry Specs Badges -->
+<div class="grid grid-cols-3 gap-space-xs pt-1">
+<div class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Est. Jarak</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">65 km</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Max Speed</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">45 km/h</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Bobot Unit</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">19.2 kg</span>
+</div>
+</div>
+<!-- Bottom Price & CTA Block -->
+<div class="pt-space-xs flex items-center justify-between border-t border-outline-variant/20 mt-1">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-1">
+<span class="text-headline-md font-headline-md text-primary-container">Rp 35.000</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">/ jam</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant/80">Rp 180.000 / paket 24 jam</span>
+</div>
+<button class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary-container hover:bg-primary-fixed font-headline-sm text-headline-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-md">
+<span>Sewa Sekarang</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2: VOLT Urban Cruise S1 -->
+<div class="scooter-card w-full rounded-2xl bg-surface-container p-space-md flex flex-col gap-space-sm shadow-md transition-all hover:bg-surface-container-high">
+<!-- Status & Location Row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary-container text-label-sm font-label-sm tracking-wider uppercase flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+            READY • DOCK BUNDARAN HI
+          </span>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-highest text-tertiary text-label-sm font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+          100% SOC
+        </span>
+</div>
+<!-- Vehicle Title & Specs Layout -->
+<div class="flex items-start justify-between gap-space-sm pt-1">
+<div class="flex flex-col min-w-0">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Metropolitan Cruiser</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate">VOLT Urban Cruise S1</h3>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Desain Elegan • Sistem Pengereman ABS Dual</span>
+</div>
+<button aria-label="Bookmark" class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary-container">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+</button>
+</div>
+<!-- Vehicle Image Preview -->
+<div class="relative w-full h-44 rounded-xl overflow-hidden bg-surface-container-lowest flex items-center justify-center">
+<img class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" data-alt="Sleek minimalist dark titanium gray electric scooter angled view with gold wheel rim accents, digital handlebar cockpit display, set against minimalist dark studio backdrop with soft golden lighting highlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFiRMVwr0DdLPbNsdO1Gc1kkk-R2V2DKEYLe88YpHnva2U1lKvPEsZx12gXAOdkfPyv3c-L2Ys-CAqA2mgTA5YgVaTL7cOavrkDgAMnO-ElCoeG52J3Db7fPtJfnG7EGiojXfaH2gujpZ6v3x3rxqDRqG1F1V8WCBdgaCWmlz1lFksuFTopOSi88BfzFPDWnjlrs7onlnf58UPkT2NSnv80mLh2Bgd-g4huqHLBw"/>
+<div class="absolute bottom-2 left-2 px-2 py-1 rounded-md bg-surface-dim/80 backdrop-blur-md text-label-sm font-label-sm text-on-surface">
+          ID: #VS-1102
+        </div>
+</div>
+<!-- Telemetry Specs Badges -->
+<div class="grid grid-cols-3 gap-space-xs pt-1">
+<div class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Est. Jarak</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">50 km</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Max Speed</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">32 km/h</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Bobot Unit</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">14.8 kg</span>
+</div>
+</div>
+<!-- Bottom Price & CTA Block -->
+<div class="pt-space-xs flex items-center justify-between border-t border-outline-variant/20 mt-1">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-1">
+<span class="text-headline-md font-headline-md text-primary-container">Rp 25.000</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">/ jam</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant/80">Rp 140.000 / paket 24 jam</span>
+</div>
+<button class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary-container hover:bg-primary-fixed font-headline-sm text-headline-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-md">
+<span>Sewa Sekarang</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 3: VOLT CityGlide Lite -->
+<div class="scooter-card w-full rounded-2xl bg-surface-container p-space-md flex flex-col gap-space-sm shadow-md transition-all hover:bg-surface-container-high">
+<!-- Status & Location Row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary-container text-label-sm font-label-sm tracking-wider uppercase flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+            READY • SENAYAN HUB
+          </span>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-highest text-tertiary text-label-sm font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+          86% SOC
+        </span>
+</div>
+<!-- Vehicle Title & Specs Layout -->
+<div class="flex items-start justify-between gap-space-sm pt-1">
+<div class="flex flex-col min-w-0">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Ultra-Portable Foldable</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate">VOLT CityGlide Lite</h3>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Mekanisme Lipat 3 Detik • Masuk MRT &amp; Busway</span>
+</div>
+<button aria-label="Bookmark" class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary-container">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+</button>
+</div>
+<!-- Vehicle Image Preview -->
+<div class="relative w-full h-44 rounded-xl overflow-hidden bg-surface-container-lowest flex items-center justify-center">
+<img class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" data-alt="Ultra lightweight compact folding electric scooter folded and standing next to modern architectural glass wall in Senayan Jakarta, clean charcoal finish, warm sunrise glow reflecting off carbon fiber deck." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP_Py3oYoleoyJsqqODZgN-1qGVvS8ErMOKDpSoto0MHcyu3x1d37woeSvDbBnCioHm1bN5QRvsyCoRli3qZQ1o8y3rtLEdj6pJKddRYiNVvLPSWJ88g30buWN5agHGNRhwRAnvhan7tc4x1UQvi94bTfVgoO0qfypGnKAMx-FQOv4A_8RbwhbFJxt9t7sgT_OKruOMOBbZ0zpnsxVTbNuszj4wcGXlq2hacujaA"/>
+<div class="absolute bottom-2 left-2 px-2 py-1 rounded-md bg-surface-dim/80 backdrop-blur-md text-label-sm font-label-sm text-on-surface">
+          ID: #VL-3081
+        </div>
+</div>
+<!-- Telemetry Specs Badges -->
+<div class="grid grid-cols-3 gap-space-xs pt-1">
+<div class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Est. Jarak</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">35 km</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Max Speed</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">25 km/h</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Bobot Unit</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">11.4 kg</span>
+</div>
+</div>
+<!-- Bottom Price & CTA Block -->
+<div class="pt-space-xs flex items-center justify-between border-t border-outline-variant/20 mt-1">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-1">
+<span class="text-headline-md font-headline-md text-primary-container">Rp 20.000</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">/ jam</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant/80">Rp 110.000 / paket 24 jam</span>
+</div>
+<button class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary-container hover:bg-primary-fixed font-headline-sm text-headline-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-md">
+<span>Sewa Sekarang</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 4: VOLT CargoScoot Pro -->
+<div class="scooter-card w-full rounded-2xl bg-surface-container p-space-md flex flex-col gap-space-sm shadow-md transition-all hover:bg-surface-container-high">
+<!-- Status & Location Row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary-container text-label-sm font-label-sm tracking-wider uppercase flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+            READY • SCBD LOT 8
+          </span>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-highest text-tertiary text-label-sm font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+          92% SOC
+        </span>
+</div>
+<!-- Vehicle Title & Specs Layout -->
+<div class="flex items-start justify-between gap-space-sm pt-1">
+<div class="flex flex-col min-w-0">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Heavy Duty &amp; Courier</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate">VOLT CargoScoot Pro</h3>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Kargo Belakang 25L • Baterai Hot-Swap</span>
+</div>
+<button aria-label="Bookmark" class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary-container">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+</button>
+</div>
+<!-- Vehicle Image Preview -->
+<div class="relative w-full h-44 rounded-xl overflow-hidden bg-surface-container-lowest flex items-center justify-center">
+<img class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" data-alt="Heavy-duty matte black industrial electric utility scooter with reinforced rear storage rack container, wide standing platform, dual headlights, shot on evening urban paved road with warm street lamps bokeh." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwwZjsclcDluF5WsRYy_ODinOtKiOwt0PCDmF2lfp0gO3DgMt38y6Esn1rTVAG2-FojgWeMV8WNfHsLqVQH3xzt3vWkIl0vYy6otyK7QDfwnJsbNQHJqLk3TymAA_HG1wODnaPawdFttDh8o5Tr0BxOXUR5VOxXINLknp29dYYRG4qd68kvlpqke7YrJRDmJsTVAcQzfnoA7C7pLoOYJcIQquwR3TpIik_-s0ypA"/>
+<div class="absolute bottom-2 left-2 px-2 py-1 rounded-md bg-surface-dim/80 backdrop-blur-md text-label-sm font-label-sm text-on-surface">
+          ID: #VC-5540
+        </div>
+</div>
+<!-- Telemetry Specs Badges -->
+<div class="grid grid-cols-3 gap-space-xs pt-1">
+<div class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Est. Jarak</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">55 km</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Max Speed</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">35 km/h</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Kapasitas</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">30 kg</span>
+</div>
+</div>
+<!-- Bottom Price & CTA Block -->
+<div class="pt-space-xs flex items-center justify-between border-t border-outline-variant/20 mt-1">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-1">
+<span class="text-headline-md font-headline-md text-primary-container">Rp 30.000</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">/ jam</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant/80">Rp 160.000 / paket 24 jam</span>
+</div>
+<button class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary-container hover:bg-primary-fixed font-headline-sm text-headline-sm flex items-center gap-1.5 transition-transform active:scale-95 shadow-md">
+<span>Sewa Sekarang</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SafeRide Trust Assurance Banner -->
+<section class="px-gutter pt-space-lg pb-space-lg">
+<div class="w-full rounded-2xl bg-surface-container-low p-space-md flex flex-col gap-space-sm shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-sm font-headline-sm text-on-surface">SafeRide™ Digital Guarantee</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Proteksi perjalanan standar premium VOLT Mobility</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-xs pt-1">
+<div class="flex items-center gap-2 p-2 rounded-xl bg-surface-container">
+<span class="material-symbols-outlined text-primary-container text-[18px]">health_and_safety</span>
+<span class="text-body-sm font-body-sm text-on-surface">Asuransi All-Risk</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-xl bg-surface-container">
+<span class="material-symbols-outlined text-primary-container text-[18px]">sports_motorsports</span>
+<span class="text-body-sm font-body-sm text-on-surface">Helm Sanitasi UV-C</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Simple client-side micro-interaction for filter selection
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(p => {
+        p.classList.remove('bg-primary-container', 'text-on-primary-container', 'active');
+        p.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+      });
+      pill.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+      pill.classList.add('bg-primary-container', 'text-on-primary-container', 'active');
+    });
+  });
+
+  // Client-side quick filter on search typing
+  const searchInput = document.getElementById('scooterSearch');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      document.querySelectorAll('.scooter-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(query)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-low/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(0,0,0,0.6)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant transition-colors group" data-path="sewa-saya" href="#"><span class="material-symbols-outlined text-[24px]">electric_scooter</span><span class="text-label-md font-label-md mt-1">Sewa Saya</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-16 h-12 transition-colors group text-primary-container font-semibold" data-path="cari" href="#"><span class="material-symbols-outlined text-[24px]">search</span><span class="text-label-md font-label-md mt-1">Cari</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant transition-colors group" data-path="riwayat" href="#"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="text-label-md font-label-md mt-1">Riwayat</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant transition-colors group" data-path="akun" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-md font-label-md mt-1">Akun</span></a></div></nav></body></html>

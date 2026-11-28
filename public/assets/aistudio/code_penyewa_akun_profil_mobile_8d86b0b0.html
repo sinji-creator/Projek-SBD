@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#131315;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-tertiary-fixed": "#001f24", "secondary-fixed": "#e4e1e8", "tertiary-fixed": "#9cf0ff", "inverse-on-surface": "#303032", "primary-fixed": "#ffdea0", "inverse-primary": "#795900", "primary-container": "#f5b700", "on-primary-container": "#664a00", "on-secondary-fixed-variant": "#47464c", "on-tertiary-container": "#005762", "surface-dim": "#131315", "surface-variant": "#353437", "on-tertiary": "#00363d", "error": "#ffb4ab", "on-surface-variant": "#d4c5ac", "surface": "#131315", "on-primary-fixed-variant": "#5c4300", "surface-container-low": "#1b1b1d", "on-secondary-fixed": "#1b1b20", "inverse-surface": "#e5e1e4", "on-tertiary-fixed-variant": "#004f58", "secondary-container": "#47464c", "outline": "#9c8f78", "tertiary-fixed-dim": "#00daf3", "surface-tint": "#fbbc0e", "tertiary": "#80ecff", "surface-bright": "#39393b", "on-primary": "#402d00", "on-secondary-container": "#b6b4bb", "on-background": "#e5e1e4", "tertiary-container": "#00d4ec", "background": "#131315", "surface-container-highest": "#353437", "surface-container-lowest": "#0e0e10", "outline-variant": "#504532", "primary-fixed-dim": "#fbbc0e", "secondary-fixed-dim": "#c8c5cc", "on-surface": "#e5e1e4", "on-error-container": "#ffdad6", "surface-container-high": "#2a2a2c", "on-primary-fixed": "#261a00", "on-error": "#690005", "error-container": "#93000a", "on-secondary": "#303035", "secondary": "#c8c5cc", "primary": "#ffd88a", "surface-container": "#201f21" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1.25rem", "space-md": "1rem", "space-xl": "2.25rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin-compact": "1.25rem", "gutter-lg": "1.5rem", "space-sm": "0.5rem", "margin": "2rem" }, fontFamily: { "headline-sm": ["Plus Jakarta Sans"], "label-lg": ["Space Grotesk"], "headline-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-md": ["Space Grotesk"], "body-sm": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "label-sm": ["Space Grotesk"], "headline-xl": ["Plus Jakarta Sans"] }, fontSize: { "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "label-lg": ["13px", {"lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600"}], "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "label-md": ["11px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}], "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-sm": ["10px", {"lineHeight": "12px", "letterSpacing": "0.1em", "fontWeight": "700"}], "headline-xl": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700"}] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined text-primary-container text-[20px]">bolt</span></div><div class="flex flex-col"><span class="text-label-sm font-label-sm uppercase tracking-wider text-primary-container">VOLT MOBILITY</span><h1 class="text-headline-sm font-headline-sm text-on-surface truncate">Akun</h1></div></div><div class="flex items-center gap-space-sm"><button aria-label="Notifikasi" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Profile & Executive Tier Summary -->
+<section class="px-gutter pt-space-md">
+<div class="p-space-lg rounded-xl bg-surface-container shadow-xl relative overflow-hidden">
+<!-- Glow ambient accent -->
+<div class="absolute -top-12 -right-12 w-36 h-36 bg-primary-container/10 rounded-full blur-2xl pointer-events-none"></div>
+<!-- Avatar & Identity Header -->
+<div class="flex items-center gap-space-md relative z-10">
+<div class="relative shrink-0">
+<div class="w-16 h-16 rounded-full overflow-hidden shadow-md bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Close-up executive portrait of a charismatic modern Indonesian male tenant, Rayhan Ardiansyah, sleek dark minimalist styling, subtle golden backlight glow, cinematic studio photography, 8k resolution" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuOevGM4AA9j2S7ycBOzOvtCNJ6KEfawXA0dQ3W7eJndjlcZdQo24kzT0HqmEoLY89dgREvx6Z5G3ciJuMXBFEsvr1HNm4omFMOOHSMOyEatMmpiAPwIv8qMPH5CMnAY8eTp-H4Uk84_Jjv6hmsNXWB1CvHT0V1RS3NErb66qjYIMVRCYO2i7zwUyf0KekF49ysSvBQWCNTyVD5TYN66rwczWwlKXMlMwGz6DyXg"/>
+</div>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-md font-headline-md text-on-surface truncate">Rayhan Ardiansyah</h2>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-primary-fixed uppercase tracking-wider">#USR-8921-X9</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-primary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-label-lg font-label-lg text-primary tracking-wide">TIER 4 / VIP SOVEREIGN</span>
+</div>
+</div>
+</div>
+<!-- Level Progress Bar -->
+<div class="mt-space-md pt-space-xs relative z-10">
+<div class="flex justify-between items-center mb-1.5">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Progress ke Apex Master</span>
+<span class="text-label-sm font-label-sm text-primary-container">820 / 1.000 XP</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-primary-fixed-dim to-primary-container w-[82%] transition-all duration-700"></div>
+</div>
+</div>
+<!-- Telemetry Impact Stats -->
+<div class="grid grid-cols-2 gap-space-sm mt-space-md pt-space-md bg-surface-container-low rounded-xl p-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[20px]">route</span>
+</div>
+<div class="min-w-0">
+<span class="text-body-sm font-body-sm text-on-surface-variant block truncate">Total Jarak Tempuh</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">1.428,6 <span class="text-label-sm font-label-sm text-on-surface-variant">KM</span></span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary text-[20px]">eco</span>
+</div>
+<div class="min-w-0">
+<span class="text-body-sm font-body-sm text-on-surface-variant block truncate">Emisi Hemat</span>
+<span class="text-headline-sm font-headline-sm text-on-surface">184,2 <span class="text-label-sm font-label-sm text-on-surface-variant">KG CO₂</span></span>
+</div>
+</div>
+</div>
+<!-- Quick Benefit Actions -->
+<div class="grid grid-cols-2 gap-space-sm mt-space-sm">
+<button class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-variant active:scale-[0.98] transition-all text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-[18px]">verified_user</span>
+<span class="text-label-md font-label-md">Pass Rider VIP</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-variant active:scale-[0.98] transition-all text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-[18px]">confirmation_number</span>
+<span class="text-label-md font-label-md">Kupon Saya (4)</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Saldo & VOLT Pay Wallet Section -->
+<section class="px-gutter mt-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">account_balance_wallet</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">VOLT Pay &amp; Saldo</h3>
+</div>
+<span class="text-label-sm font-label-sm uppercase px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">Instant Settlement</span>
+</div>
+<!-- Gold Accent Luxury Wallet Card -->
+<div class="p-space-lg rounded-xl bg-surface-container-high shadow-xl relative overflow-hidden">
+<!-- Decorative kinetic lines overlay -->
+<div class="absolute -right-8 -bottom-8 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[130px] text-primary">bolt</span>
+</div>
+<div class="flex flex-col relative z-10">
+<span class="text-label-md font-label-md uppercase tracking-wider text-on-surface-variant">Saldo Aktif VOLT Pay</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-headline-md font-headline-md text-primary-container">Rp</span>
+<span class="text-display-lg font-display-lg text-on-surface tracking-tight">185.000</span>
+</div>
+</div>
+<!-- Quick Action Buttons -->
+<div class="grid grid-cols-3 gap-space-sm mt-space-md relative z-10">
+<button class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm active:scale-[0.98] transition-all shadow-md">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span class="text-label-lg font-label-lg">Top Up</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-surface-container text-on-surface active:scale-[0.98] transition-all hover:bg-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">send</span>
+<span class="text-label-lg font-label-lg">Transfer</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-surface-container text-on-surface active:scale-[0.98] transition-all hover:bg-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">qr_code_scanner</span>
+<span class="text-label-lg font-label-lg">QRIS</span>
+</button>
+</div>
+<!-- Linked Payment Methods -->
+<div class="mt-space-md pt-space-sm bg-surface-container-lowest/80 rounded-xl p-3 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">credit_card</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-md font-body-md text-on-surface font-semibold truncate">BCA Platinum Debit</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant tracking-wider">•••• 7712</span>
+</div>
+</div>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded-full bg-primary-container/20 text-primary-container font-semibold">Utama</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">credit_card</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-md font-body-md text-on-surface truncate">Mandiri World Card</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant tracking-wider">•••• 4109</span>
+</div>
+</div>
+<button class="text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface">Ubah</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Legalitas & Identitas Pengemudi (KYC) -->
+<section class="px-gutter mt-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">badge</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Verifikasi &amp; Identitas (KYC)</h3>
+</div>
+<span class="text-label-sm font-label-sm text-tertiary">Level 2 Lengkap</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- KTP Card -->
+<div class="p-space-md rounded-xl bg-surface-container flex items-center justify-between shadow-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[22px]">fingerprint</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-body-md font-body-md font-semibold text-on-surface">e-KTP Terverifikasi</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant tracking-wider">NIK: 317104******0005</span>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-950/40 text-emerald-400">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span class="text-label-sm font-label-sm">Valid</span>
+</div>
+</div>
+<!-- SIM C Motor Listrik Card -->
+<div class="p-space-md rounded-xl bg-surface-container flex items-center justify-between shadow-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[22px]">two_wheeler</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-body-md font-body-md font-semibold text-on-surface">SIM C Motor Listrik</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant tracking-wider">No: 0921-8834-00122 • Exp: 2028</span>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-950/40 text-emerald-400">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span class="text-label-sm font-label-sm">Aktif</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Proteksi & Asuransi Keselamatan -->
+<section class="px-gutter mt-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">health_and_safety</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Proteksi &amp; Keselamatan</h3>
+</div>
+<span class="text-label-sm font-label-sm text-primary">Polis #VLT-INS-449</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-2 border-b border-surface-container-high">
+<div class="flex flex-col">
+<span class="text-body-md font-body-md font-semibold text-on-surface">All-Risk Protection Premium</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Underwritten by Chubb &amp; Jasindo</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary-container text-label-sm font-label-sm">Aktif Penuh</span>
+</div>
+<!-- Feature Bullet Pills -->
+<div class="grid grid-cols-1 gap-1.5 pt-1">
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-emerald-400 text-[16px]">check</span>
+<span>Santunan rawat medis s/d Rp 50.000.000 / insiden</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-emerald-400 text-[16px]">check</span>
+<span>Tanggung jawab hukum pihak ketiga (Third-party liability)</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-emerald-400 text-[16px]">check</span>
+<span>Kompensasi 100% kerusakan unit &amp; helm pintar</span>
+</div>
+</div>
+<!-- IoT Smart Helmet Status -->
+<div class="mt-2 p-3 rounded-xl bg-surface-container-high flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-[20px]">sports_motorsports</span>
+<div class="flex flex-col">
+<span class="text-body-sm font-body-sm text-on-surface font-semibold">Smart Helmet #HLM-88</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Sensor Telemetri Terhubung via BLE</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-tertiary">Online</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Preferensi Keamanan & Pengaturan Unit -->
+<section class="px-gutter mt-space-lg">
+<div class="flex items-center gap-2 mb-space-sm">
+<span class="material-symbols-outlined text-primary-container text-[20px]">tune</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Preferensi &amp; Keamanan Unit</h3>
+</div>
+<!-- Speed Limiter Selector -->
+<div class="p-space-md rounded-xl bg-surface-container shadow-md flex flex-col gap-space-sm mb-space-sm">
+<div class="flex justify-between items-center">
+<span class="text-body-md font-body-md font-semibold text-on-surface">Batas Kecepatan Maksimum</span>
+<span class="text-label-sm font-label-sm text-primary-container" id="speed-indicator">Mode Eco (20 km/jam)</span>
+</div>
+<div class="grid grid-cols-3 gap-2 bg-surface-container-lowest p-1 rounded-lg">
+<button class="py-2 rounded text-center text-label-md font-label-md bg-primary-container text-on-primary-container transition-all" id="btn-eco" onclick="setSpeedLimit('eco', 'Mode Eco (20 km/jam)')">
+          Eco (20kph)
+        </button>
+<button class="py-2 rounded text-center text-label-md font-label-md text-on-surface hover:text-primary transition-all" id="btn-urban" onclick="setSpeedLimit('urban', 'Mode Urban (25 km/jam)')">
+          Urban (25kph)
+        </button>
+<button class="py-2 rounded text-center text-label-md font-label-md text-on-surface hover:text-primary transition-all" id="btn-apex" onclick="setSpeedLimit('apex', 'Mode Apex (35 km/jam)')">
+          Apex (35kph)
+        </button>
+</div>
+</div>
+<!-- Toggle Controls -->
+<div class="p-space-md rounded-xl bg-surface-container shadow-md flex flex-col gap-space-md">
+<!-- Toggle 1: Return notification -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col pr-4">
+<span class="text-body-md font-body-md text-on-surface font-semibold">Notifikasi Pengembalian 15 Menit</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Peringatan sebelum durasi sewa berakhir</span>
+</div>
+<button aria-checked="true" class="w-12 h-6 rounded-full bg-primary-container relative flex items-center p-0.5 transition-colors cursor-pointer shrink-0" onclick="toggleSwitch(this)" role="switch">
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-6 transition-transform"></div>
+</button>
+</div>
+<div class="h-[1px] bg-surface-container-high w-full"></div>
+<!-- Toggle 2: Biometric FaceID -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col pr-4">
+<span class="text-body-md font-body-md text-on-surface font-semibold">Buka Kunci Biometrik (FaceID)</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Autentikasi cepat saat menyalakan skuter</span>
+</div>
+<button aria-checked="true" class="w-12 h-6 rounded-full bg-primary-container relative flex items-center p-0.5 transition-colors cursor-pointer shrink-0" onclick="toggleSwitch(this)" role="switch">
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-6 transition-transform"></div>
+</button>
+</div>
+<div class="h-[1px] bg-surface-container-high w-full"></div>
+<!-- Toggle 3: Geofence Alarm -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col pr-4">
+<span class="text-body-md font-body-md text-on-surface font-semibold">Alarm Geofencing Zona Terlarang</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Getaran &amp; audio otomatis di luar koridor operasional</span>
+</div>
+<button aria-checked="true" class="w-12 h-6 rounded-full bg-primary-container relative flex items-center p-0.5 transition-colors cursor-pointer shrink-0" onclick="toggleSwitch(this)" role="switch">
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-6 transition-transform"></div>
+</button>
+</div>
+</div>
+</section>
+<!-- Support & Account Actions -->
+<section class="px-gutter mt-space-lg flex flex-col gap-space-sm">
+<a class="p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high flex items-center justify-between text-on-surface transition-colors shadow-sm" href="#">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-[20px]">help_center</span>
+</div>
+<span class="text-body-md font-body-md font-semibold">Pusat Bantuan &amp; FAQ VIP</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</a>
+<a class="p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high flex items-center justify-between text-on-surface transition-colors shadow-sm" href="#">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">description</span>
+</div>
+<span class="text-body-md font-body-md font-semibold">Ketentuan Layanan &amp; Privasi</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</a>
+<!-- Soft Red Destructive Logout Button -->
+<button class="mt-space-sm w-full py-3.5 px-space-md rounded-xl bg-error-container/20 hover:bg-error-container/30 text-error font-headline-sm text-headline-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Keluar dari Akun</span>
+</button>
+<div class="text-center mt-space-xs">
+<span class="text-label-sm font-label-sm text-on-surface-variant tracking-wider">VOLT MOBILITY CLIENT APP • V4.18.2 (STABLE)</span>
+</div>
+</section>
+</div>
+<script>
+  function toggleSwitch(btn) {
+    const isChecked = btn.getAttribute('aria-checked') === 'true';
+    const thumb = btn.firstElementChild;
+    if (isChecked) {
+      btn.setAttribute('aria-checked', 'false');
+      btn.classList.remove('bg-primary-container');
+      btn.classList.add('bg-surface-container-high');
+      thumb.classList.remove('translate-x-6');
+      thumb.classList.add('translate-x-0');
+      thumb.classList.remove('bg-surface-container-lowest');
+      thumb.classList.add('bg-on-surface-variant');
+    } else {
+      btn.setAttribute('aria-checked', 'true');
+      btn.classList.remove('bg-surface-container-high');
+      btn.classList.add('bg-primary-container');
+      thumb.classList.remove('translate-x-0');
+      thumb.classList.add('translate-x-6');
+      thumb.classList.remove('bg-on-surface-variant');
+      thumb.classList.add('bg-surface-container-lowest');
+    }
+  }
+
+  function setSpeedLimit(mode, label) {
+    document.getElementById('speed-indicator').innerText = label;
+    const buttons = ['eco', 'urban', 'apex'];
+    buttons.forEach(b => {
+      const el = document.getElementById('btn-' + b);
+      if (b === mode) {
+        el.className = 'py-2 rounded text-center text-label-md font-label-md bg-primary-container text-on-primary-container transition-all';
+      } else {
+        el.className = 'py-2 rounded text-center text-label-md font-label-md text-on-surface hover:text-primary transition-all';
+      }
+    });
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-low/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(0,0,0,0.6)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant transition-colors group" data-path="sewa-saya" href="#"><span class="material-symbols-outlined text-[24px]">electric_scooter</span><span class="text-label-md font-label-md mt-1">Sewa Saya</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant transition-colors group" data-path="cari" href="#"><span class="material-symbols-outlined text-[24px]">search</span><span class="text-label-md font-label-md mt-1">Cari</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant transition-colors group" data-path="riwayat" href="#"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="text-label-md font-label-md mt-1">Riwayat</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-16 h-12 transition-colors group text-primary-container font-semibold" data-path="akun" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-md font-label-md mt-1">Akun</span></a></div></nav></body></html>
