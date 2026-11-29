@@ -1,4 +1,7 @@
+'use client';
+
 import React from 'react';
+import { motion } from 'motion/react';
 
 interface ProgressGaugeProps {
   percentage: number;
@@ -22,9 +25,11 @@ export const ProgressGauge: React.FC<ProgressGaugeProps> = ({
 
   return (
     <div className={`w-full ${heightClass} rounded-full bg-[#0e0e10] overflow-hidden`}>
-      <div
-        className={`h-full rounded-full transition-all duration-500 ${barClass}`}
-        style={{ width: `${clamped}%` }}
+      <motion.div
+        initial={{ width: 0 }}
+        animate={{ width: `${clamped}%` }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        className={`h-full rounded-full ${barClass}`}
       />
     </div>
   );

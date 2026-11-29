@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import {
   AdvancedMarker,
@@ -82,7 +84,7 @@ export const GisMapPreview: React.FC<GisMapPreviewProps> = ({
   const initialZoom = compactLabels ? 12.6 : targetCoords ? 14 : 13;
 
   const [camera, setCamera] = useState<{
-    center: google.maps.LatLngLiteral;
+    center: { lat: number; lng: number };
     zoom: number;
   }>({
     center: initialCenter,

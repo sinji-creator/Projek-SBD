@@ -1,4 +1,7 @@
+'use client';
+
 import React from 'react';
+import { motion } from 'motion/react';
 import { MaterialIcon } from './MaterialIcon';
 
 interface StatKpiCardProps {
@@ -64,7 +67,11 @@ export const StatKpiCard: React.FC<StatKpiCardProps> = ({
   }[tone];
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-[#1b1b1d] border border-white/[0.06] p-5 flex flex-col justify-between gap-4 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.5)] hover:bg-[#201f21] transition-colors">
+    <motion.div
+      whileHover={{ y: -3 }}
+      transition={{ type: 'spring', stiffness: 380, damping: 26 }}
+      className="relative overflow-hidden rounded-2xl bg-[#1b1b1d] border border-white/[0.06] p-5 flex flex-col justify-between gap-4 shadow-[0_10px_28px_-8px_rgba(0,0,0,0.5)] hover:bg-[#201f21] hover:border-white/[0.12] transition-colors"
+    >
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full blur-2xl ${toneStyles.glow}`}
@@ -114,6 +121,6 @@ export const StatKpiCard: React.FC<StatKpiCardProps> = ({
           {footerRight}
         </span>
       </div>
-    </div>
+    </motion.div>
   );
 };

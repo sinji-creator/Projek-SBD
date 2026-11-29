@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { AdvancedMarker, MapCameraChangedEvent } from '@vis.gl/react-google-maps';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { StatusBadge } from '../../components/ui/StatusBadge';
@@ -35,7 +38,7 @@ export const SewaSayaPage: React.FC<SewaSayaPageProps> = ({
   const [sosModalOpen, setSosModalOpen] = useState(false);
   const [topUpModalOpen, setTopUpModalOpen] = useState(false);
   const [radarCamera, setRadarCamera] = useState<{
-    center: google.maps.LatLngLiteral;
+    center: { lat: number; lng: number };
     zoom: number;
   }>({
     center: SCBD_CORRIDOR_CENTER,
@@ -121,8 +124,16 @@ export const SewaSayaPage: React.FC<SewaSayaPageProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left Main Hero Active Rental (7 cols on desktop) */}
         <div className="lg:col-span-7 flex flex-col gap-5">
-          {activeRental ? (
-            <GlassCard elevation="base" glow="gold" className="p-5 flex flex-col gap-4">
+          <AnimatePresence mode="wait">
+            {activeRental ? (
+              <motion.div
+                key={`rental-${activeRental.id}`}
+                initial={{ opacity: 0, y: 14, scale: 0.985 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -12, scale: 0.985 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <GlassCard elevation="base" glow="gold" className="p-5 flex flex-col gap-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <StatusBadge label="Sedang Berjalan" tone="gold" pulse />
@@ -248,30 +259,40 @@ export const SewaSayaPage: React.FC<SewaSayaPageProps> = ({
                   <MaterialIcon name="e911_emergency" className="text-[22px]" filled />
                 </button>
               </div>
-            </GlassCard>
-          ) : (
-            <GlassCard elevation="base" glow="gold" className="p-8 text-center flex flex-col items-center gap-4">
-              <div className="h-16 w-16 rounded-2xl bg-[#2a2a2c] flex items-center justify-center text-[#f5b700]">
-                <MaterialIcon name="electric_scooter" className="text-[34px]" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-[#e5e1e4]">
-                  Siap Memulai Perjalanan Baru?
-                </h3>
-                <p className="text-sm text-[#d4c5ac] mt-1 max-w-md mx-auto">
-                  Anda tidak memiliki sesi penyewaan aktif saat ini. Pilih skuter listrik terdekat dari hub SCBD, Senayan, atau Bundaran HI.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('/cari')}
-                className="px-6 py-3 rounded-xl bg-[#f5b700] hover:bg-[#fbbc0e] text-[#261a00] font-bold text-sm inline-flex items-center gap-2 shadow-lg"
+                </GlassCard>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="rental-empty"
+                initial={{ opacity: 0, y: 14, scale: 0.985 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -12, scale: 0.985 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               >
-                <MaterialIcon name="search" className="text-[18px]" />
-                <span>Cari Skuter Tersedia</span>
-              </button>
-            </GlassCard>
-          )}
+                <GlassCard elevation="base" glow="gold" className="p-8 text-center flex flex-col items-center gap-4">
+                  <div className="h-16 w-16 rounded-2xl bg-[#2a2a2c] flex items-center justify-center text-[#f5b700]">
+                    <MaterialIcon name="electric_scooter" className="text-[34px]" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-[#e5e1e4]">
+                      Siap Memulai Perjalanan Baru?
+                    </h3>
+                    <p className="text-sm text-[#d4c5ac] mt-1 max-w-md mx-auto">
+                      Anda tidak memiliki sesi penyewaan aktif saat ini. Pilih skuter listrik terdekat dari hub SCBD, Senayan, atau Bundaran HI.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/cari')}
+                    className="px-6 py-3 rounded-xl bg-[#f5b700] hover:bg-[#fbbc0e] text-[#261a00] font-bold text-sm inline-flex items-center gap-2 shadow-lg active:scale-[0.97] transition-all"
+                  >
+                    <MaterialIcon name="search" className="text-[18px]" />
+                    <span>Cari Skuter Tersedia</span>
+                  </button>
+                </GlassCard>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Promo Banner */}
           <GlassCard

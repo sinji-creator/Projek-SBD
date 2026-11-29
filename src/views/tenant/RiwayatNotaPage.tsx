@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { DigitalInvoiceCard } from '../../components/shared/DigitalInvoiceCard';
 import { MaterialIcon } from '../../components/ui/MaterialIcon';
@@ -430,18 +433,28 @@ export const RiwayatNotaPage: React.FC<RiwayatNotaPageProps> = ({
                       </button>
                     </div>
 
-                    {isExpanded && (
-                      <div className="lg:hidden mt-1 p-3 rounded-xl bg-[#0e0e10] border border-white/[0.06] flex flex-col gap-2 text-xs">
-                        {trip.lineItems.map((item, i) => (
-                          <div key={i} className="flex justify-between gap-2">
-                            <span className="text-[#d4c5ac]">{item.label}</span>
-                            <span className="font-mono text-[#e5e1e4] whitespace-nowrap tabular-nums">
-                              {formatRupiah(item.amount)}
-                            </span>
+                    <AnimatePresence initial={false}>
+                      {isExpanded && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                          className="lg:hidden overflow-hidden"
+                        >
+                          <div className="mt-1 p-3 rounded-xl bg-[#0e0e10] border border-white/[0.06] flex flex-col gap-2 text-xs">
+                            {trip.lineItems.map((item, i) => (
+                              <div key={i} className="flex justify-between gap-2">
+                                <span className="text-[#d4c5ac]">{item.label}</span>
+                                <span className="font-mono text-[#e5e1e4] whitespace-nowrap tabular-nums">
+                                  {formatRupiah(item.amount)}
+                                </span>
+                              </div>
+                            ))}
                           </div>
-                        ))}
-                      </div>
-                    )}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </>
                 )}
               </GlassCard>
@@ -481,20 +494,30 @@ export const RiwayatNotaPage: React.FC<RiwayatNotaPageProps> = ({
 
         {/* Desktop Right Side: Full Digital Invoice Preview */}
         <div className="hidden lg:block lg:col-span-6 sticky top-24">
-          {activeDesktopTrip && (
-            <DigitalInvoiceCard
-              trip={activeDesktopTrip}
-              compact
-              onPrint={() => window.print()}
-              onResendEmail={(trip) =>
-                onNotify(
-                  'Nota Terkirim',
-                  `Salinan nota ${trip.invoiceNo} dikirim ke ${trip.customerEmail}.`,
-                  'success'
-                )
-              }
-            />
-          )}
+          <AnimatePresence mode="wait">
+            {activeDesktopTrip && (
+              <motion.div
+                key={activeDesktopTrip.id}
+                initial={{ opacity: 0, y: 14, scale: 0.985 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10, scale: 0.985 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <DigitalInvoiceCard
+                  trip={activeDesktopTrip}
+                  compact
+                  onPrint={() => window.print()}
+                  onResendEmail={(trip) =>
+                    onNotify(
+                      'Nota Terkirim',
+                      `Salinan nota ${trip.invoiceNo} dikirim ke ${trip.customerEmail}.`,
+                      'success'
+                    )
+                  }
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </div>

@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { ProgressGauge } from '../../components/ui/ProgressGauge';
 import { ToggleSwitch } from '../../components/ui/ToggleSwitch';
@@ -437,13 +440,20 @@ export const AkunProfilPage: React.FC<AkunProfilPageProps> = ({
                           'gold'
                         );
                       }}
-                      className={`py-2.5 rounded-lg text-xs font-bold transition-all ${
+                      className={`relative py-2.5 rounded-lg text-xs font-bold transition-colors ${
                         active
-                          ? 'bg-[#f5b700] text-[#261a00]'
+                          ? 'text-[#261a00]'
                           : 'text-[#e5e1e4] hover:text-[#ffd88a]'
                       }`}
                     >
-                      {mode.label}
+                      {active && (
+                        <motion.span
+                          layoutId="akun-speed-pill"
+                          transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                          className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#f5b700] to-[#ffd88a] shadow-[0_0_12px_rgba(245,183,0,0.28)]"
+                        />
+                      )}
+                      <span className="relative z-10">{mode.label}</span>
                     </button>
                   );
                 })}

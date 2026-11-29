@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import { AdvancedMarker, MapCameraChangedEvent } from '@vis.gl/react-google-maps';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { StatusBadge } from '../../components/ui/StatusBadge';
@@ -45,7 +48,7 @@ export const CariScooterPage: React.FC<CariScooterPageProps> = ({
   const [selectedHubPill, setSelectedHubPill] = useState<string>('all');
   const [mapLayerMode, setMapLayerMode] = useState<'standard' | 'saturation'>('standard');
   const [hubMapCamera, setHubMapCamera] = useState<{
-    center: google.maps.LatLngLiteral;
+    center: { lat: number; lng: number };
     zoom: number;
   }>({
     center: JAKARTA_HUB_OVERVIEW,
@@ -125,13 +128,20 @@ export const CariScooterPage: React.FC<CariScooterPageProps> = ({
                 key={tab.key}
                 type="button"
                 onClick={() => setActiveFilter(tab.key)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
+                className={`relative px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                   active
-                    ? 'bg-[#f5b700] text-[#261a00] shadow-md'
+                    ? 'text-[#261a00]'
                     : 'bg-[#2a2a2c] text-[#d4c5ac] hover:text-[#e5e1e4]'
                 }`}
               >
-                {tab.label}
+                {active && (
+                  <motion.span
+                    layoutId="cari-filter-pill"
+                    transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#f5b700] to-[#ffd88a] shadow-md"
+                  />
+                )}
+                <span className="relative z-10">{tab.label}</span>
               </button>
             );
           })}
@@ -311,12 +321,22 @@ export const CariScooterPage: React.FC<CariScooterPageProps> = ({
 
       {/* Responsive Scooter Catalog Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {filteredCatalog.map((unit) => (
-          <GlassCard
+        {filteredCatalog.map((unit, idx) => (
+          <motion.div
             key={unit.id}
-            elevation="base"
-            className="p-5 flex flex-col justify-between gap-4 hover:bg-[#2a2a2c]/70"
+            layout
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.32,
+              delay: idx * 0.05,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
+            <GlassCard
+              elevation="base"
+              className="p-5 flex flex-col justify-between gap-4 hover:bg-[#2a2a2c]/70 h-full"
+            >
             <div className="flex flex-col gap-3">
               {/* Top Row */}
               <div className="flex items-center justify-between gap-2">
@@ -423,6 +443,7 @@ export const CariScooterPage: React.FC<CariScooterPageProps> = ({
               </button>
             </div>
           </GlassCard>
+          </motion.div>
         ))}
       </div>
 

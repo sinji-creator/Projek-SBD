@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { AppRoute, PortalMode } from '../../types/fleet';
 import { MaterialIcon } from '../ui/MaterialIcon';
 
@@ -87,29 +90,43 @@ export const AppShell: React.FC<AppShellProps> = ({
             </div>
           </div>
 
-          {/* Role Switcher */}
-          <div className="bg-[#201f21] border border-white/[0.06] rounded-full p-1 flex items-center">
+          {/* Role Switcher with liquid spring pill */}
+          <div className="bg-[#201f21] border border-white/[0.06] rounded-full p-1 flex items-center relative">
             <button
               type="button"
               onClick={() => onSwitchMode('tenant')}
-              className={`flex-1 py-1.5 px-3 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
+              className={`relative flex-1 py-1.5 px-3 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap ${
                 portalMode === 'tenant'
-                  ? 'bg-[#f5b700] text-[#261a00] shadow-[0_0_12px_rgba(245,183,0,0.25)]'
+                  ? 'text-[#261a00]'
                   : 'text-[#d4c5ac] hover:text-[#e5e1e4]'
               }`}
             >
-              Tenant
+              {portalMode === 'tenant' && (
+                <motion.span
+                  layoutId="desktop-portal-pill"
+                  transition={{ type: 'spring', stiffness: 440, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-[#f5b700] to-[#ffd88a] shadow-[0_0_16px_rgba(245,183,0,0.32)]"
+                />
+              )}
+              <span className="relative z-10">Tenant</span>
             </button>
             <button
               type="button"
               onClick={() => onSwitchMode('operator')}
-              className={`flex-1 py-1.5 px-3 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
+              className={`relative flex-1 py-1.5 px-3 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap ${
                 portalMode === 'operator'
-                  ? 'bg-[#f5b700] text-[#261a00] shadow-[0_0_12px_rgba(245,183,0,0.25)]'
+                  ? 'text-[#261a00]'
                   : 'text-[#d4c5ac] hover:text-[#e5e1e4]'
               }`}
             >
-              Operator
+              {portalMode === 'operator' && (
+                <motion.span
+                  layoutId="desktop-portal-pill"
+                  transition={{ type: 'spring', stiffness: 440, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-[#f5b700] to-[#ffd88a] shadow-[0_0_16px_rgba(245,183,0,0.32)]"
+                />
+              )}
+              <span className="relative z-10">Operator</span>
             </button>
           </div>
 
@@ -121,28 +138,37 @@ export const AppShell: React.FC<AppShellProps> = ({
             </span>
           </div>
 
-          {/* Navigation Links */}
+          {/* Navigation Links with shared spring highlight */}
           <nav className="flex flex-col gap-1.5">
             {(portalMode === 'operator' ? OPERATOR_NAV : TENANT_NAV).map((item) => {
               const active = currentRoute === item.route;
               return (
-                <button
+                <motion.button
                   key={item.route}
                   type="button"
+                  whileHover={active ? undefined : { x: 4 }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => handleNavClick(item.route)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all text-left whitespace-nowrap ${
+                  className={`relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-colors text-left whitespace-nowrap ${
                     active
-                      ? 'bg-[#f5b700] text-[#261a00] font-semibold shadow-[0_0_16px_rgba(245,183,0,0.22)]'
-                      : 'text-[#d4c5ac] hover:bg-[#201f21] hover:text-[#e5e1e4]'
+                      ? 'text-[#261a00] font-semibold'
+                      : 'text-[#d4c5ac] hover:bg-[#201f21]/80 hover:text-[#e5e1e4]'
                   }`}
                 >
+                  {active && (
+                    <motion.span
+                      layoutId="desktop-nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#f5b700] to-[#ffd88a] shadow-[0_0_22px_rgba(245,183,0,0.28)]"
+                    />
+                  )}
                   <MaterialIcon
                     name={item.iconName}
-                    className="text-[20px] shrink-0"
+                    className="relative z-10 text-[20px] shrink-0"
                     filled={active}
                   />
-                  <span className="truncate">{item.label}</span>
-                </button>
+                  <span className="relative z-10 truncate">{item.label}</span>
+                </motion.button>
               );
             })}
           </nav>
@@ -186,113 +212,139 @@ export const AppShell: React.FC<AppShellProps> = ({
       </aside>
 
       {/* Mobile & Tablet Slide-over Drawer */}
-      {mobileDrawerOpen && (
-        <div
-          className="fixed inset-0 z-50 lg:hidden bg-black/75 backdrop-blur-sm flex"
-          onClick={() => setMobileDrawerOpen(false)}
-        >
-          <div
-            className="w-72 max-w-[85vw] h-full bg-[#0e0e10] border-r border-white/[0.08] p-5 flex flex-col justify-between"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {mobileDrawerOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 z-50 lg:hidden bg-black/75 backdrop-blur-sm flex"
+            onClick={() => setMobileDrawerOpen(false)}
           >
-            <div className="flex flex-col gap-5">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className="h-9 w-9 rounded-xl bg-[#f5b700] text-[#261a00] flex items-center justify-center">
-                    <MaterialIcon name="electric_scooter" className="text-[20px]" filled />
+            <motion.div
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+              className="w-72 max-w-[85vw] h-full bg-[#0e0e10] border-r border-white/[0.08] p-5 flex flex-col justify-between shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex flex-col gap-5">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div className="h-9 w-9 rounded-xl bg-[#f5b700] text-[#261a00] flex items-center justify-center shadow-[0_0_16px_rgba(245,183,0,0.3)]">
+                      <MaterialIcon name="electric_scooter" className="text-[20px]" filled />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-[#e5e1e4]">
+                        {portalMode === 'operator' ? 'VOLT FLEET' : 'VOLT MOBILITY'}
+                      </p>
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-[#ffd88a]">
+                        {portalMode === 'operator' ? 'COMMAND CONSOLE' : 'VIP RIDER PORTAL'}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-sm font-bold text-[#e5e1e4]">
-                      {portalMode === 'operator' ? 'VOLT FLEET' : 'VOLT MOBILITY'}
-                    </p>
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#ffd88a]">
-                      {portalMode === 'operator' ? 'COMMAND CONSOLE' : 'VIP RIDER PORTAL'}
-                    </p>
-                  </div>
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.9 }}
+                    onClick={() => setMobileDrawerOpen(false)}
+                    aria-label="Tutup menu"
+                    className="h-10 w-10 rounded-xl bg-[#201f21] text-[#e5e1e4] flex items-center justify-center"
+                  >
+                    <MaterialIcon name="close" className="text-[20px]" />
+                  </motion.button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setMobileDrawerOpen(false)}
-                  aria-label="Tutup menu"
-                  className="h-10 w-10 rounded-xl bg-[#201f21] text-[#e5e1e4] flex items-center justify-center"
-                >
-                  <MaterialIcon name="close" className="text-[20px]" />
-                </button>
-              </div>
 
-              <div className="bg-[#201f21] border border-white/[0.06] rounded-full p-1 flex items-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSwitchMode('tenant');
-                    setMobileDrawerOpen(false);
-                  }}
-                  className={`flex-1 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider ${
-                    portalMode === 'tenant'
-                      ? 'bg-[#f5b700] text-[#261a00]'
-                      : 'text-[#d4c5ac]'
-                  }`}
-                >
-                  Tenant
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSwitchMode('operator');
-                    setMobileDrawerOpen(false);
-                  }}
-                  className={`flex-1 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider ${
-                    portalMode === 'operator'
-                      ? 'bg-[#f5b700] text-[#261a00]'
-                      : 'text-[#d4c5ac]'
-                  }`}
-                >
-                  Operator
-                </button>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#9c8f78] px-2 mb-1">
-                  Halaman {portalMode === 'operator' ? 'Operator' : 'Penyewa'}
-                </span>
-                {(portalMode === 'operator' ? OPERATOR_NAV : TENANT_NAV).map((item) => {
-                  const active = currentRoute === item.route;
-                  return (
-                    <button
-                      key={item.route}
-                      type="button"
-                      onClick={() => handleNavClick(item.route)}
-                      className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm transition-colors ${
-                        active
-                          ? 'bg-[#f5b700] text-[#261a00] font-semibold'
-                          : 'text-[#d4c5ac] hover:bg-[#201f21]'
-                      }`}
-                    >
-                      <MaterialIcon
-                        name={item.iconName}
-                        className="text-[20px] shrink-0"
-                        filled={active}
+                <div className="bg-[#201f21] border border-white/[0.06] rounded-full p-1 flex items-center relative">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSwitchMode('tenant');
+                      setMobileDrawerOpen(false);
+                    }}
+                    className={`relative flex-1 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors ${
+                      portalMode === 'tenant'
+                        ? 'text-[#261a00]'
+                        : 'text-[#d4c5ac]'
+                    }`}
+                  >
+                    {portalMode === 'tenant' && (
+                      <motion.span
+                        layoutId="drawer-portal-pill"
+                        transition={{ type: 'spring', stiffness: 440, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-[#f5b700]"
                       />
-                      <span>{item.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+                    )}
+                    <span className="relative z-10">Tenant</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSwitchMode('operator');
+                      setMobileDrawerOpen(false);
+                    }}
+                    className={`relative flex-1 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors ${
+                      portalMode === 'operator'
+                        ? 'text-[#261a00]'
+                        : 'text-[#d4c5ac]'
+                    }`}
+                  >
+                    {portalMode === 'operator' && (
+                      <motion.span
+                        layoutId="drawer-portal-pill"
+                        transition={{ type: 'spring', stiffness: 440, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-[#f5b700]"
+                      />
+                    )}
+                    <span className="relative z-10">Operator</span>
+                  </button>
+                </div>
 
-            <div className="p-3.5 rounded-xl bg-[#1b1b1d] border border-white/[0.06]">
-              <p className="text-xs font-semibold text-[#e5e1e4]">
-                {portalMode === 'operator' ? 'Bambang FleetOps' : 'Rayhan Ardiansyah'}
-              </p>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#ffd88a] mt-0.5">
-                {portalMode === 'operator'
-                  ? 'Lead Controller · Cluster JKT-01'
-                  : 'VIP Sovereign · #USR-8921-X9'}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#9c8f78] px-2 mb-1">
+                    Halaman {portalMode === 'operator' ? 'Operator' : 'Penyewa'}
+                  </span>
+                  {(portalMode === 'operator' ? OPERATOR_NAV : TENANT_NAV).map((item) => {
+                    const active = currentRoute === item.route;
+                    return (
+                      <motion.button
+                        key={item.route}
+                        type="button"
+                        whileTap={{ scale: 0.97 }}
+                        onClick={() => handleNavClick(item.route)}
+                        className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm transition-colors ${
+                          active
+                            ? 'bg-[#f5b700] text-[#261a00] font-semibold shadow-[0_0_16px_rgba(245,183,0,0.22)]'
+                            : 'text-[#d4c5ac] hover:bg-[#201f21]'
+                        }`}
+                      >
+                        <MaterialIcon
+                          name={item.iconName}
+                          className="text-[20px] shrink-0"
+                          filled={active}
+                        />
+                        <span>{item.label}</span>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-[#1b1b1d] border border-white/[0.06]">
+                <p className="text-xs font-semibold text-[#e5e1e4]">
+                  {portalMode === 'operator' ? 'Bambang FleetOps' : 'Rayhan Ardiansyah'}
+                </p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#ffd88a] mt-0.5">
+                  {portalMode === 'operator'
+                    ? 'Lead Controller · Cluster JKT-01'
+                    : 'VIP Sovereign · #USR-8921-X9'}
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Main Content Area */}
       <div className="flex-1 lg:pl-72 flex flex-col min-h-screen w-full">
@@ -370,25 +422,29 @@ export const AppShell: React.FC<AppShellProps> = ({
             {/* Right Actions */}
             <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
               {/* Quick Mode Switch Pill on Mobile/Tablet */}
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.94 }}
                 onClick={() =>
                   onSwitchMode(portalMode === 'tenant' ? 'operator' : 'tenant')
                 }
                 className="lg:hidden px-3 py-1.5 rounded-full bg-[#201f21] border border-white/[0.08] text-[10px] font-bold uppercase tracking-wider text-[#ffd88a] hover:bg-[#2a2a2c] whitespace-nowrap"
               >
                 {portalMode === 'tenant' ? 'Operator' : 'Tenant'}
-              </button>
+              </motion.button>
 
               <div className="hidden md:flex items-center gap-2 bg-[#1b1b1d] border border-white/[0.06] px-3.5 py-2 rounded-full">
-                <span className="h-2 w-2 rounded-full bg-[#f5b700]" />
+                <span className="h-2 w-2 rounded-full bg-[#f5b700] animate-pulse" />
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[#e5e1e4] whitespace-nowrap">
                   GPS Geofence: Aktif
                 </span>
               </div>
 
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.92 }}
                 onClick={onOpenNotifications}
                 aria-label="Notifikasi"
                 className="relative h-9 w-9 rounded-full bg-[#1b1b1d] border border-white/[0.06] flex items-center justify-center text-[#d4c5ac] hover:text-[#e5e1e4] hover:bg-[#2a2a2c] transition-colors shrink-0"
@@ -397,20 +453,22 @@ export const AppShell: React.FC<AppShellProps> = ({
                 {unreadNotifications > 0 && (
                   <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-[#ffb4ab]" />
                 )}
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.92 }}
                 onClick={() =>
                   handleNavClick(
                     portalMode === 'operator' ? '/admin/lokasi-hub' : '/akun'
                   )
                 }
                 aria-label="Profil pengguna"
-                className="h-9 w-9 rounded-full bg-[#ffd88a] text-[#402d00] flex items-center justify-center shrink-0 hover:bg-[#f5b700] transition-colors"
+                className="h-9 w-9 rounded-full bg-[#ffd88a] text-[#402d00] flex items-center justify-center shrink-0 hover:bg-[#f5b700] transition-colors shadow-[0_0_16px_rgba(245,183,0,0.2)]"
               >
                 <MaterialIcon name="person" className="text-[20px]" filled />
-              </button>
+              </motion.button>
             </div>
           </div>
         </header>
@@ -425,7 +483,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         </main>
       </div>
 
-      {/* Mobile & Tablet Fixed Bottom Tab Bar */}
+      {/* Mobile & Tablet Fixed Bottom Tab Bar with spring indicator */}
       <nav
         aria-label="Navigasi utama"
         className="lg:hidden fixed bottom-0 left-0 right-0 z-40 pb-safe bg-[#1b1b1d]/95 backdrop-blur-xl border-t border-white/[0.08] shadow-[0_-6px_24px_rgba(0,0,0,0.65)]"
@@ -439,16 +497,24 @@ export const AppShell: React.FC<AppShellProps> = ({
             const active = currentRoute === item.route;
             const label = item.shortLabel;
             return (
-              <button
+              <motion.button
                 key={item.route}
                 type="button"
+                whileTap={{ scale: 0.88 }}
                 onClick={() => handleNavClick(item.route)}
-                className={`flex flex-col items-center justify-center min-h-[44px] transition-colors ${
+                className={`relative flex flex-col items-center justify-center min-h-[44px] transition-colors ${
                   active
                     ? 'text-[#f5b700] font-semibold'
                     : 'text-[#d4c5ac] hover:text-[#e5e1e4]'
                 }`}
               >
+                {active && (
+                  <motion.span
+                    layoutId="mobile-bottom-tab-pill"
+                    transition={{ type: 'spring', stiffness: 460, damping: 32 }}
+                    className="absolute top-0 left-3 right-3 h-[2.5px] rounded-full bg-[#f5b700] shadow-[0_0_12px_rgba(245,183,0,0.9)]"
+                  />
+                )}
                 <MaterialIcon
                   name={item.iconName}
                   className="text-[22px]"
@@ -457,7 +523,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <span className="text-[11px] mt-0.5 whitespace-nowrap">
                   {label}
                 </span>
-              </button>
+              </motion.button>
             );
           })}
         </div>

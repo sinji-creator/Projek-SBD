@@ -6,12 +6,12 @@ import {
 } from '../types/fleet';
 
 export const ASSETS = {
-  glideGtx: '/src/assets/images/scooter_glide_gtx_1795840252908.jpg',
-  urbanS1: '/src/assets/images/scooter_urban_s1_1795840254353.jpg',
-  cityLite: '/src/assets/images/scooter_city_lite_1795840253717.jpg',
-  cargoPro: '/src/assets/images/scooter_cargo_pro_1795840254502.jpg',
-  scbdMap: '/src/assets/images/scbd_dark_map_1795840254647.jpg',
-  execPortrait: '/src/assets/images/user_portrait_exec_1795840255642.jpg',
+  glideGtx: '/images/scooter_glide_gtx_1795840252908.jpg',
+  urbanS1: '/images/scooter_urban_s1_1795840254353.jpg',
+  cityLite: '/images/scooter_city_lite_1795840253717.jpg',
+  cargoPro: '/images/scooter_cargo_pro_1795840254502.jpg',
+  scbdMap: '/images/scbd_dark_map_1795840254647.jpg',
+  execPortrait: '/images/user_portrait_exec_1795840255642.jpg',
 };
 
 export const INITIAL_FLEET_UNITS: ScooterUnit[] = [

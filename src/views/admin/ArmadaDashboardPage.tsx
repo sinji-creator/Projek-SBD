@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { StatKpiCard } from '../../components/ui/StatKpiCard';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { ProgressGauge } from '../../components/ui/ProgressGauge';
@@ -179,13 +182,20 @@ export const ArmadaDashboardPage: React.FC<ArmadaDashboardPageProps> = ({
                       key={tab.key}
                       type="button"
                       onClick={() => setStatusFilter(tab.key)}
-                      className={`px-3.5 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 transition-all ${
+                      className={`relative px-3.5 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 transition-colors ${
                         active
-                          ? 'bg-[#f5b700] text-[#261a00] shadow-[0_0_12px_rgba(245,183,0,0.25)]'
+                          ? 'text-[#261a00]'
                           : 'bg-[#2a2a2c] text-[#d4c5ac] hover:text-[#e5e1e4] hover:bg-[#353437]'
                       }`}
                     >
-                      {tab.label}
+                      {active && (
+                        <motion.span
+                          layoutId="armada-filter-pill"
+                          transition={{ type: 'spring', stiffness: 440, damping: 32 }}
+                          className="absolute inset-0 rounded-full bg-gradient-to-r from-[#f5b700] to-[#ffd88a] shadow-[0_0_14px_rgba(245,183,0,0.3)]"
+                        />
+                      )}
+                      <span className="relative z-10">{tab.label}</span>
                     </button>
                   );
                 })}
@@ -251,7 +261,15 @@ export const ArmadaDashboardPage: React.FC<ArmadaDashboardPageProps> = ({
               </div>
             </div>
 
-            {filteredFleet.length === 0 ? (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${statusFilter}-${selectedHubFilter}`}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {filteredFleet.length === 0 ? (
               <div className="p-10 text-center flex flex-col items-center gap-3">
                 <MaterialIcon name="warning" className="text-[32px] text-[#ffd88a]" />
                 <p className="text-sm font-semibold text-[#e5e1e4]">
@@ -557,6 +575,8 @@ export const ArmadaDashboardPage: React.FC<ArmadaDashboardPageProps> = ({
                 </div>
               </>
             )}
+              </motion.div>
+            </AnimatePresence>
 
             {/* Table Pagination Footer */}
             <div className="px-5 py-4 bg-[#1b1b1d] border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3">

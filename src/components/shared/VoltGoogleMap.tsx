@@ -1,4 +1,5 @@
-/// <reference types="google.maps" />
+'use client';
+
 import React, { useEffect } from 'react';
 import {
   APILoadingStatus,

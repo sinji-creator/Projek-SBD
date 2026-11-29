@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { DigitalInvoiceCard } from '../../components/shared/DigitalInvoiceCard';
@@ -323,25 +326,35 @@ export const LogTransaksiPage: React.FC<LogTransaksiPageProps> = ({
             </span>
           </div>
 
-          <DigitalInvoiceCard
-            trip={selectedTrip}
-            onPrint={() => {
-              window.print();
-              onNotify(
-                'Siap Mencetak Nota PDF',
-                `Dokumen faktur ${selectedTrip.invoiceNo} diformat untuk pencetakan atau simpan PDF.`,
-                'gold'
-              );
-            }}
-            onResendEmail={(trip) =>
-              onNotify(
-                'Nota Terkirim ke Email',
-                `Salinan faktur ${trip.invoiceNo} telah dikirim ke ${trip.customerEmail}.`,
-                'success'
-              )
-            }
-            onAudit={(trip) => setAuditModalTrip(trip)}
-          />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedTrip.id}
+              initial={{ opacity: 0, y: 14, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.985 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <DigitalInvoiceCard
+                trip={selectedTrip}
+                onPrint={() => {
+                  window.print();
+                  onNotify(
+                    'Siap Mencetak Nota PDF',
+                    `Dokumen faktur ${selectedTrip.invoiceNo} diformat untuk pencetakan atau simpan PDF.`,
+                    'gold'
+                  );
+                }}
+                onResendEmail={(trip) =>
+                  onNotify(
+                    'Nota Terkirim ke Email',
+                    `Salinan faktur ${trip.invoiceNo} telah dikirim ke ${trip.customerEmail}.`,
+                    'success'
+                  )
+                }
+                onAudit={(trip) => setAuditModalTrip(trip)}
+              />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
