@@ -164,16 +164,21 @@ export const ArmadaDashboardPage: React.FC<ArmadaDashboardPageProps> = ({
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* Left: Fleet Matrix */}
         <section className="xl:col-span-8 2xl:col-span-9 flex flex-col gap-4">
-          {/* Toolbar Filters matching screenshot exact pill text */}
-          <GlassCard elevation="low" className="p-4">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+          {/* Toolbar Filters - ultra-compact single-strip command bar */}
+          <GlassCard elevation="low" className="p-2 sm:p-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Compact Segmented Status Control */}
+              <div
+                role="tablist"
+                aria-label="Filter status armada"
+                className="grid grid-cols-4 sm:inline-flex items-center p-1 rounded-xl bg-[#131315] border border-white/[0.06] gap-0.5 w-full sm:w-auto shrink-0"
+              >
                 {(
                   [
-                    { key: 'all', label: 'Semua (120)' },
-                    { key: 'standby', label: 'Tidak Digunakan / Standby (62)' },
-                    { key: 'in-use', label: 'Sedang Digunakan (48)' },
-                    { key: 'service', label: 'Perlu Servis (10)' },
+                    { key: 'all', label: 'Semua', count: 120, title: 'Semua Unit (120)' },
+                    { key: 'standby', label: 'Standby', count: 62, title: 'Tidak Digunakan / Standby (62)' },
+                    { key: 'in-use', label: 'Dipakai', count: 48, title: 'Sedang Digunakan (48)' },
+                    { key: 'service', label: 'Servis', count: 10, title: 'Perlu Servis (10)' },
                   ] as const
                 ).map((tab) => {
                   const active = statusFilter === tab.key;
@@ -181,53 +186,77 @@ export const ArmadaDashboardPage: React.FC<ArmadaDashboardPageProps> = ({
                     <button
                       key={tab.key}
                       type="button"
+                      role="tab"
+                      aria-selected={active}
+                      title={tab.title}
                       onClick={() => setStatusFilter(tab.key)}
-                      className={`relative px-3.5 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 transition-colors ${
+                      className={`relative flex items-center justify-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-colors ${
                         active
                           ? 'text-[#261a00]'
-                          : 'bg-[#2a2a2c] text-[#d4c5ac] hover:text-[#e5e1e4] hover:bg-[#353437]'
+                          : 'text-[#d4c5ac] hover:text-[#e5e1e4] hover:bg-white/[0.04]'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="armada-filter-pill"
-                          transition={{ type: 'spring', stiffness: 440, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-gradient-to-r from-[#f5b700] to-[#ffd88a] shadow-[0_0_14px_rgba(245,183,0,0.3)]"
+                          transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                          className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#f5b700] to-[#ffd88a] shadow-[0_2px_10px_rgba(245,183,0,0.28)]"
                         />
                       )}
                       <span className="relative z-10">{tab.label}</span>
+                      <span
+                        className={`relative z-10 text-[10px] font-mono tabular-nums px-1 py-0.5 rounded leading-none ${
+                          active
+                            ? 'bg-[#261a00]/15 text-[#261a00]'
+                            : 'bg-[#2a2a2c] text-[#9c8f78]'
+                        }`}
+                      >
+                        {tab.count}
+                      </span>
                     </button>
                   );
                 })}
               </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-                <div className="flex items-center gap-2 bg-[#2a2a2c] border border-white/[0.06] px-3.5 py-2 rounded-full">
-                  <MaterialIcon name="search" className="text-[18px] text-[#9c8f78] shrink-0" />
+              {/* Inline Search & Hub Selector */}
+              <div className="flex-1 min-w-[245px] flex items-center gap-1.5">
+                <div className="flex-1 min-w-[120px] flex items-center gap-1.5 bg-[#131315] border border-white/[0.06] focus-within:border-[#f5b700]/60 px-2.5 py-1.5 rounded-xl transition-colors">
+                  <MaterialIcon name="search" className="text-[15px] text-[#9c8f78] shrink-0" />
                   <input
                     type="text"
                     value={localSearch}
                     onChange={(e) => setLocalSearch(e.target.value)}
-                    placeholder="Cari No Seri / Plat / QR..."
-                    className="bg-transparent text-xs text-[#e5e1e4] placeholder:text-[#9c8f78] focus:outline-none w-full sm:w-44"
+                    placeholder="Cari seri / plat..."
+                    className="bg-transparent text-xs text-[#e5e1e4] placeholder:text-[#9c8f78] focus:outline-none w-full min-w-0"
                   />
+                  {localSearch && (
+                    <button
+                      type="button"
+                      onClick={() => setLocalSearch('')}
+                      aria-label="Hapus pencarian"
+                      className="text-[#9c8f78] hover:text-[#e5e1e4] shrink-0"
+                    >
+                      <MaterialIcon name="close" className="text-[14px]" />
+                    </button>
+                  )}
                 </div>
-                <div className="relative">
+
+                <div className="relative w-[124px] sm:w-[136px] shrink-0">
                   <select
                     value={selectedHubFilter}
                     onChange={(e) => setSelectedHubFilter(e.target.value)}
                     aria-label="Filter Hub Dealer"
-                    className="w-full sm:w-auto appearance-none bg-[#2a2a2c] border border-white/[0.06] text-[#e5e1e4] text-xs font-medium pl-3.5 pr-9 py-2 rounded-full focus:outline-none focus:border-[#f5b700]/60 cursor-pointer"
+                    className="w-full appearance-none bg-[#131315] border border-white/[0.06] text-[#e5e1e4] text-xs font-medium pl-2.5 pr-6 py-1.5 rounded-xl focus:outline-none focus:border-[#f5b700]/60 cursor-pointer truncate"
                   >
-                    <option value="all">Semua Hub Dealer</option>
-                    <option value="scbd">Dealer SCBD Lot 8</option>
-                    <option value="pik">Hub Pantai Indah Kapuk</option>
-                    <option value="senayan">Stasiun Senayan Park</option>
-                    <option value="workshop">Pusat Servis Kemang</option>
+                    <option value="all">Semua Hub</option>
+                    <option value="scbd">SCBD Lot 8</option>
+                    <option value="pik">Hub PIK</option>
+                    <option value="senayan">Senayan Park</option>
+                    <option value="workshop">Servis Kemang</option>
                   </select>
                   <MaterialIcon
                     name="expand_more"
-                    className="text-[18px] text-[#9c8f78] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"
+                    className="text-[15px] text-[#9c8f78] pointer-events-none absolute right-2 top-1/2 -translate-y-1/2"
                   />
                 </div>
               </div>
